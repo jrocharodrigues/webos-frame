@@ -84,10 +84,6 @@ configuration:
     description: >-
       Font size of the species-name strip, in pixels at the panel resolution.
       36 reads well on a 4K Frame from across the room; try ~18 on 1920x1080.
-  matte:
-    name: Frame matte (unused on webOS)
-    description: >-
-      Kept for config compatibility; leave as "none" for LG webOS.
   # ---- What it shows ----
   window_hours:
     name: Time window

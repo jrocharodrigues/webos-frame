@@ -6,7 +6,7 @@
 # Frame TV's Art Mode - replacing the previous upload in place so the TV's art
 # library never accumulates duplicates.
 name: Bird Frame (LG webOS)
-version: "1.0.1"
+version: "1.0.2"
 slug: webos_birdframe
 description: >-
   Render the live Bird collage and push it to a rooted LG webOS TV running
@@ -62,7 +62,6 @@ options:
   show_caption: false
   show_names: "off"
   names_size: 36
-  matte: "none"
   # --- What it shows ---
   window_hours: 24
   sit_confidence: 0.90
@@ -125,9 +124,6 @@ schema:
   # Font size of that strip in px at panel resolution (36 reads well on a
   # 4K Frame from across a room; ~18 for 1920x1080).
   names_size: "int(8,200)"
-  # TV border around the image: "none" fills the panel; a Samsung matte name
-  # (e.g. "shadowbox") gives a framed-print look.
-  matte: "str"
   # ---- What it shows ----
   # Time window the collage summarises: 1H / 12H / TODAY / 24H / 7D / ALL.
   # "today" is the calendar day so far (resets at local midnight).
@@ -140,8 +136,8 @@ schema:
   # the app idles and leaves the last image up.
   active_hours: "str?"
   # ---- Connection (auto-discovered; usually leave blank) ----
-  # Frame TV IP(s). BLANK = auto-discover from your samsungtv integration (finds
-  # every Frame). Or comma-separated IPs to override, e.g. "192.168.1.208".
+  # LG webOS TV IP(s). BLANK = auto-discover from your webostv integration.
+  # Or comma-separated IPs to override, e.g. "192.168.1.126".
   tv_ip: "str?"
   # BirdNET-Go base URL. BLANK = use the standard address; set only if it runs
   # somewhere unusual, e.g. http://192.168.1.50:8080.

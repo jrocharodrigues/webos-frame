@@ -7,12 +7,10 @@ BirdNET-Go URL:
   with BirdNET-Go, so the internal hostname resolves and its container web port
   is directly reachable - no host port mapping or mixed-content workaround.)
 
-Frame TV IP(s):
-  blank option -> read the Samsung TV integration's own stored connection info
+LG webOS TV IP(s):
+  blank option -> read the LG webOS TV integration's own stored connection info
   from Home Assistant's config (mounted read-only), the same host the core
-  `samsungtv` integration uses. Returns every Samsung TV entry, so multiple
-  Frames are found automatically; non-Art-Mode TVs are filtered out later at
-  push time. We only ever READ this file.
+  `webostv` integration uses. We only ever READ this file.
 """
 from __future__ import annotations
 
@@ -115,10 +113,10 @@ def resolve_birdnet_url(explicit: str) -> str:
     return fallback
 
 
-# ---- Frame TV(s) -------------------------------------------------------------
+# ---- LG webOS TV(s) ----------------------------------------------------------
 
 def discover_tv_hosts(explicit: str) -> list[str]:
-    """Comma-separated `explicit` wins; else read every samsungtv host from HA's
+    """Comma-separated `explicit` wins; else read every webostv host from HA's
     config entries (read-only). Returns [] if none found."""
     if explicit.strip():
         return [h.strip() for h in explicit.split(",") if h.strip()]

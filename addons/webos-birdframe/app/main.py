@@ -4,7 +4,7 @@ Wiring:
   options.json -> local renderer server (serves the harness + per-location art)
               -> headless Chromium captures the collage
               -> JPEG fit to the panel
-              -> pushed to the Frame TV, replacing the previous image
+              -> pushed to the LG webOS TV (webos-frame :8095)
 on a loop every `interval_minutes`, idling outside `active_hours`.
 """
 from __future__ import annotations
@@ -81,11 +81,11 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _handle_signal)
     signal.signal(signal.SIGINT, _handle_signal)
 
-    # Zero-config: discover BirdNET-Go and the Frame TV(s) unless overridden.
+    # Zero-config: discover BirdNET-Go and the LG webOS TV(s) unless overridden.
     birdnet_url = discover.resolve_birdnet_url(opts.birdnet_go_url)
     tv_hosts = discover.discover_tv_hosts(opts.tv_ip)
     if not tv_hosts:
-        log.error("no Frame TV found or set - fill in tv_ip and restart")
+        log.error("no LG webOS TV found or set - fill in tv_ip and restart")
         return 1
     tvs = [FrameTV(host, matte=opts.matte) for host in tv_hosts]
 

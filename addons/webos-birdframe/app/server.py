@@ -67,7 +67,7 @@ CONTROL_HTML = b"""<!doctype html><html><head><meta charset="utf-8">
   code { opacity: .8; }
 </style></head><body>
   <h1>Bird Frame</h1>
-  <p class="sub">Render the collage and push it to your Frame TV now - for trying
+  <p class="sub">Render the collage and push it to your LG webOS TV now - for trying
      out config changes without waiting for the interval.</p>
   <button id="go">Render &amp; push now</button>
   <div class="status" id="status">&nbsp;</div>
