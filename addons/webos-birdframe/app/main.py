@@ -24,7 +24,7 @@ import options as options_mod
 import species
 from capture import Capturer
 from frametv import FrameTV
-from imaging import to_panel_jpeg
+from imaging import black_panel_jpeg, to_panel_jpeg
 from server import make_server
 
 # The TV serves a self-signed cert on :8002 and samsungtvws connects without
@@ -121,7 +121,10 @@ def main() -> int:
         status["rendering"] = True
         try:
             png = capturer.capture()
-            jpeg = to_panel_jpeg(png, opts.width, opts.height)
+            if png is None:
+                jpeg = black_panel_jpeg(opts.width, opts.height)
+            else:
+                jpeg = to_panel_jpeg(png, opts.width, opts.height)
             tmp = PREVIEW_PATH + ".tmp"
             with open(tmp, "wb") as fh:
                 fh.write(jpeg)

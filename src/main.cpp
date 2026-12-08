@@ -47,6 +47,7 @@ static struct wl_shell *wl_shell_legacy;
 static struct wl_surface *surface;
 static struct wl_webos_shell_surface *shell_surface;
 static struct wl_shell_surface *legacy_shell_surface;
+static struct wl_buffer *blank_buffer;
 static struct wl_buffer *draw_buffer[2];
 static uint32_t *draw_pixels[2];
 static int cur_buf = 0;
@@ -64,8 +65,9 @@ static int g_shift_idx = 0;
 static const int SHIFT_OFF[4][2] = {{0, 0}, {2, 0}, {2, 2}, {0, 2}};
 
 static void unmap_surface() {
-    if (!surface || !g_showing) return;
-    wl_surface_attach(surface, NULL, 0, 0);
+    if (!surface || !blank_buffer || !g_showing) return;
+    wl_surface_attach(surface, blank_buffer, 0, 0);
+    wl_surface_damage(surface, 0, 0, W, H);
     wl_surface_commit(surface);
     wl_display_flush(dpy);
     g_showing = false;
@@ -77,6 +79,9 @@ static void render_and_show() {
     if (!g_has_image || !g_gallery_visible) {
         unmap_surface();
         return;
+    }
+    if (shell_surface) {
+        wl_webos_shell_surface_set_state(shell_surface, 3);
     }
     int idx = 1 - cur_buf;
     render_to_argb8888(g_img, draw_pixels[idx], W, H, g_dim,
@@ -275,7 +280,10 @@ static void legacy_configure(void *d, struct wl_shell_surface *s, uint32_t e, in
 static void legacy_popup_done(void *d, struct wl_shell_surface *s) { (void)d; (void)s; }
 static const struct wl_shell_surface_listener legacy_shell_listener = { legacy_ping, legacy_configure, legacy_popup_done };
 
-static void shell_state_changed(void *d, struct wl_webos_shell_surface *s, uint32_t st) { (void)d;(void)s;(void)st; }
+static void shell_state_changed(void *d, struct wl_webos_shell_surface *s, uint32_t st) {
+    (void)d; (void)s;
+    logmsg("frame: shell_state=%u\n", st);
+}
 static void shell_position_changed(void *d, struct wl_webos_shell_surface *s, int32_t x, int32_t y) { (void)d;(void)s;(void)x;(void)y; }
 static void shell_close(void *d, struct wl_webos_shell_surface *s) { (void)d;(void)s; if (g_loop) g_main_loop_quit(g_loop); }
 static void shell_exposed(void *d, struct wl_webos_shell_surface *s, struct wl_array *r) { (void)d;(void)s;(void)r; }
@@ -383,17 +391,19 @@ int main(int argc, char **argv) {
     wl_webos_shell_surface_set_property(shell_surface, "appId", APPID);
     wl_webos_shell_surface_set_property(shell_surface, "displayAffinity", "0");
     wl_webos_shell_surface_set_property(shell_surface, "_WEBOS_APPID", APPID);
-    wl_webos_shell_surface_set_property(shell_surface, "_WEBOS_WINDOW_TYPE", "_WEBOS_WINDOW_TYPE_OVERLAY");
+    wl_webos_shell_surface_set_property(shell_surface, "_WEBOS_WINDOW_TYPE", "_WEBOS_WINDOW_TYPE_SYSTEM_UI");
     wl_webos_shell_surface_set_property(shell_surface, "needFocus", "false");
     wl_webos_shell_surface_set_state(shell_surface, 3);
     wl_webos_shell_surface_set_key_mask(shell_surface, 0);
     wl_display_roundtrip(dpy);
 
+    blank_buffer = make_shm_buffer("/webos-frame-blank", NULL);
     draw_buffer[0] = make_shm_buffer("/webos-frame-0", &draw_pixels[0]);
     draw_buffer[1] = make_shm_buffer("/webos-frame-1", &draw_pixels[1]);
-    if (!draw_buffer[0] || !draw_buffer[1]) return 1;
+    if (!blank_buffer || !draw_buffer[0] || !draw_buffer[1]) return 1;
 
-    wl_surface_attach(surface, NULL, 0, 0);
+    wl_surface_attach(surface, blank_buffer, 0, 0);
+    wl_surface_damage(surface, 0, 0, W, H);
     wl_surface_commit(surface);
     wl_display_flush(dpy);
 

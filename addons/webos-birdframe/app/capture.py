@@ -36,7 +36,7 @@ class Capturer:
             ],
         )
 
-    def capture(self) -> bytes:
+    def capture(self) -> bytes | None:
         opts = self.opts
 
         # Background colour by theme: light = day colour, dark = night colour,
@@ -118,6 +118,13 @@ class Capturer:
                 pass
 
             page.wait_for_timeout(SETTLE_MS)
+            if opts.hide_when_empty:
+                has_birds = page.evaluate(
+                    "() => document.querySelectorAll('#collage img').length > 0"
+                )
+                if not has_birds:
+                    log.info("no birds in window; returning empty frame")
+                    return None
             return page.screenshot(type="png", full_page=False)
         finally:
             ctx.close()

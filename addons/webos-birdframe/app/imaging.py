@@ -36,3 +36,11 @@ def to_panel_jpeg(png_bytes: bytes, target_width: int, target_height: int,
         out = BytesIO()
         img.save(out, format="JPEG", quality=quality)
         return out.getvalue()
+
+
+def black_panel_jpeg(target_width: int, target_height: int) -> bytes:
+    """Return a pure #000000 JPEG at panel size (turns OLED pixels off)."""
+    img = Image.new("RGB", (target_width, target_height), (0, 0, 0))
+    out = BytesIO()
+    img.save(out, format="JPEG", quality=90)
+    return out.getvalue()

@@ -35,6 +35,7 @@ class Options:
     show_names: str
     names_size: int
     window_hours: int | str  # hours, or "today" (since local midnight)
+    hide_when_empty: bool
     collage_fill: float
     size_contrast: float
     collage_shape: str
@@ -105,6 +106,7 @@ def load() -> Options:
         show_names=str(raw.get("show_names", "off")).strip().lower(),
         names_size=int(raw.get("names_size", 36)),
         window_hours=_window(raw.get("window_hours", 24)),
+        hide_when_empty=bool(raw.get("hide_when_empty", True)),
         collage_fill=float(raw.get("collage_fill", 0.5)),
         # How much bigger the most-heard birds draw than the rest (0-0.8;
         # 0 = all essentially the same size).

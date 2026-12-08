@@ -6,7 +6,7 @@
 # Frame TV's Art Mode - replacing the previous upload in place so the TV's art
 # library never accumulates duplicates.
 name: Bird Frame (LG webOS)
-version: "1.0.5"
+version: "1.0.6"
 slug: webos_birdframe
 description: >-
   Render the live Bird collage and push it to a rooted LG webOS TV running
@@ -67,6 +67,7 @@ options:
   # --- What it shows ---
   window_hours: 24
   sit_confidence: 0.90
+  hide_when_empty: true
   # --- Updating ---
   interval_minutes: 30
   active_hours: ""
@@ -132,6 +133,8 @@ schema:
   window_hours: "list(1|12|today|24|168|1000000)"
   # Best-confidence threshold above which a species perches (else it flies).
   sit_confidence: "float(0,1.01)"
+  # Push a pure black (#000000) frame when 0 birds are detected in the window.
+  hide_when_empty: "bool"
   # ---- Updating ----
   interval_minutes: "int(1,1440)"
   # Empty = update 24/7. Or a local-time window, e.g. "06:30-22:00"; outside it

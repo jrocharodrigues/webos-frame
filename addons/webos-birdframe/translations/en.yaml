@@ -96,6 +96,12 @@ configuration:
     description: >-
       A species perches when its best detection confidence in the window is at
       or above this (0-1.01); below it, it shows its flight pose.
+  hide_when_empty:
+    name: Black screen when no birds
+    description: >-
+      Push a pure black (#000000) frame to the TV instead of an empty paper
+      background when no birds are detected in the window (keeps OLED pixels
+      off and hides LG's built-in gallery).
   # ---- Updating ----
   interval_minutes:
     name: Update interval (minutes)
