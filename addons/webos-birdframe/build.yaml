@@ -11,5 +11,5 @@ build_from:
   amd64: mcr.microsoft.com/playwright/python:v1.49.1-noble
 
 labels:
-  org.opencontainers.image.title: "Bird Frame (Samsung Frame TV)"
-  org.opencontainers.image.source: "https://github.com/adamoberley/HABirdDashboard"
+  org.opencontainers.image.title: "Bird Frame (LG webOS)"
+  org.opencontainers.image.source: "https://github.com/jrocharodrigues/webos-frame"

@@ -85,10 +85,9 @@ configuration:
       Font size of the species-name strip, in pixels at the panel resolution.
       36 reads well on a 4K Frame from across the room; try ~18 on 1920x1080.
   matte:
-    name: Frame matte
+    name: Frame matte (unused on webOS)
     description: >-
-      Border the TV draws around the image. "none" (default) fills the whole
-      panel; a Samsung matte name like "shadowbox" gives a framed-print look.
+      Kept for config compatibility; leave as "none" for LG webOS.
   # ---- What it shows ----
   window_hours:
     name: Time window
@@ -112,13 +111,11 @@ configuration:
       Outside it the app idles and leaves the last image up.
   # ---- Connection (auto-discovered; usually leave blank) ----
   tv_ip:
-    name: Frame TV IP(s)
+    name: LG webOS TV IP(s)
     description: >-
-      Leave blank to auto-discover every Frame from your Samsung TV integration.
-      Or enter one or more IPs, comma-separated, to override
-      (e.g. 192.168.1.208,192.168.1.209). First run shows an "Allow connection?"
-      prompt on each TV - accept it once with the remote. Give each TV a DHCP
-      reservation.
+      Leave blank to auto-discover your LG TV from the Home Assistant webostv
+      integration, or enter one or more IPs, comma-separated, to override
+      (e.g. 192.168.1.126). Make sure webos-frame is running on the TV (:8095).
   birdnet_go_url:
     name: BirdNET-Go URL
     description: >-
