@@ -1,0 +1,4 @@
+playwright==1.49.1
+Pillow>=10.0
+requests>=2.31
+astral>=3.2

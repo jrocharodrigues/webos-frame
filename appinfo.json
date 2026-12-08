@@ -1,0 +1,20 @@
+{
+    "id": "com.impecabel.frame",
+    "version": "1.0.0",
+    "vendor": "impecabel",
+    "type": "native",
+    "main": "webos-frame",
+    "title": "webOS Frame",
+    "icon": "icon.png",
+    "largeIcon": "largeIcon.png",
+    "appDescription": "Always Ready / Gallery Mode image & dashboard frame for webOS.",
+    "transparent": true,
+    "noSplashOnLaunch": true,
+    "enableBackgroundRun": true,
+    "handlesRelaunch": true,
+    "defaultWindowType": "overlay",
+    "nativeLifeCycleInterfaceVersion": 2,
+    "requiredPermissions": [
+        "application.operation"
+    ]
+}
