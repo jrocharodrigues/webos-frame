@@ -6,7 +6,7 @@
 # Frame TV's Art Mode - replacing the previous upload in place so the TV's art
 # library never accumulates duplicates.
 name: Bird Frame (LG webOS)
-version: "1.0.2"
+version: "1.0.3"
 slug: webos_birdframe
 description: >-
   Render the live Bird collage and push it to a rooted LG webOS TV running
@@ -24,6 +24,7 @@ arch:
 init: false
 startup: services
 boot: auto
+hassio_api: true
 
 # No `image:` key on purpose -> the Supervisor builds the app locally from the
 # Dockerfile + build.yaml, so there's nothing to publish to a registry.
