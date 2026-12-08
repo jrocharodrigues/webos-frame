@@ -37,7 +37,7 @@ Priority: optional
 Architecture: arm
 Installed-Size: 128
 Maintainer: N/A <nobody@example.com>
-Description: Native Wayland Sonos volume OSD (with eARC fallback) for webOS
+Description: Always Ready / Gallery Mode custom image & dashboard frame for webOS
 webOS-Package-Format-Version: 2
 webOS-Packager-Version: x.y.x
 EOF
@@ -99,7 +99,7 @@ cat > "$ROOT/${APPID}.manifest.json" <<EOF
   "version": "$VERSION",
   "type": "native",
   "title": "webOS Frame",
-  "appDescription": "Native Wayland Sonos volume OSD (with eARC fallback) for webOS.",
+  "appDescription": "Always Ready / Gallery Mode custom image & dashboard frame for webOS.",
   "iconUri": "https://raw.githubusercontent.com/jrocharodrigues/webos-frame/main/largeIcon.png",
   "sourceUrl": "https://github.com/jrocharodrigues/webos-frame",
   "ipkUrl": "com.impecabel.frame_${VERSION}_arm.ipk",

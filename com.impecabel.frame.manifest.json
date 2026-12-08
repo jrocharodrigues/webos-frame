@@ -1,0 +1,14 @@
+{
+  "id": "com.impecabel.frame",
+  "version": "1.0.0",
+  "type": "native",
+  "title": "webOS Frame",
+  "appDescription": "Always Ready / Gallery Mode custom image & dashboard frame for webOS.",
+  "iconUri": "https://raw.githubusercontent.com/jrocharodrigues/webos-frame/main/largeIcon.png",
+  "sourceUrl": "https://github.com/jrocharodrigues/webos-frame",
+  "ipkUrl": "com.impecabel.frame_1.0.0_arm.ipk",
+  "ipkHash": {
+    "sha256": "9d3d10279c99b679b7acc88cb671c0ed2cd9841a9f2bcf81b97d1fe422ef6718"
+  },
+  "rootRequired": true
+}
