@@ -170,6 +170,9 @@ def _config_js(opts: Options, birdnet_url: str) -> bytes:
         # body.av-no-picker so the collage reclaims its bottom clearance.
         "view": "collage",
         "viewSelector": False,
+        # Disable EventSource (/api/v2/detections/stream) so Playwright's
+        # networkidle wait doesn't hang for 60s on an open SSE connection.
+        "live": False,
         "collageFill": opts.collage_fill,
         "sizeContrast": opts.size_contrast,
         # Cluster (one filled flock) or ring (birds scatter across the frame
@@ -258,6 +261,17 @@ def make_server(opts: Options, birdnet_url: str, trigger: threading.Event,
                         self._send(200, ctype, fh.read())
                 except OSError:
                     self._send(404, "text/plain", b"not found")
+                return
+            if path.startswith("/i18n/"):
+                fname = path[len("/i18n/"):]
+                if "/" not in fname and ".." not in fname and fname.endswith(".js"):
+                    try:
+                        with open(os.path.join(WWW_DIR, "i18n", fname), "rb") as fh:
+                            self._send(200, "application/javascript; charset=utf-8", fh.read())
+                            return
+                    except OSError:
+                        pass
+                self._send(404, "text/plain", b"not found")
                 return
             if path.startswith("/assets/"):
                 parts = path.split("/")  # ['', 'assets', kind, filename]
